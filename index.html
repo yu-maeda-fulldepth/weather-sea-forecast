@@ -11,34 +11,38 @@
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
 body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 :root{
-  --bg:#e9eff4; --panel:#ffffff; --panel2:#dde9f1; --ink:#0c1e2a; --muted:#41586a;
-  --line:#b4c9d6; --accent:#0b6e8c; --accent2:#0a4d68; --warn:#b3540a; --bad:#b3261e; --good:#177245;
-  --wave:#1565c0; --cur:#00796b; --wind:#6a4fb3; --rain:#0277bd; --tide:#ad1457;
-  --wavebg:#e0ecfc; --curbg:#dcf0ec; --windbg:#ece4fb; --rainbg:#ddf0fd; --tidebg:#fbe2ee;
+  /* 元スペース（tian-qi-hai-xiang-yu-bao）の theme.css と同一パレット */
+  --bg:#dcebf2; --panel:#f4fafc; --panel2:#e3f0f6; --ink:#0a2436; --muted:#4d6b7d;
+  --line:#b9d2de; --accent:#0369a1; --accent2:#0369a1; --onaccent:#ffffff; --warn:#d97706; --bad:#dc2626; --good:#059669;
+  --wave:#0284c7; --swell:#38bdf8; --cur:#0d9488; --wind:#7c3aed; --gust:#c4b5fd; --rain:#2563eb; --prob:#f59e0b; --tide:#0891b2;
+  --wavebg:#dff2fb; --curbg:#d9f5f0; --windbg:#eee9fd; --rainbg:#e2eafe; --tidebg:#dcf6fc;
   --goodbg:#e4f3e9; --warnbg:#fcefe0; --badbg:#fbe9e7; --errink:#7a130d; --okink:#0d4d2a;
-  --chip:#d3e5ef; --shadow:0 1px 2px rgba(10,40,60,.08);
+  --chip:#d3e5ef; --shadow:none;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#08131f; --panel:#122636; --panel2:#1a3247; --ink:#eaf3f8; --muted:#aac1d1;
-  --line:#2f4d63; --accent:#3fb3d9; --accent2:#8fd6ef; --chip:#1d3a4a; --shadow:0 1px 2px rgba(0,0,0,.25);
-  --wave:#7db3ec; --cur:#4db6ac; --wind:#b39ddb; --rain:#4fc3f7; --tide:#f48fb1;
-  --wavebg:#17334f; --curbg:#113a34; --windbg:#2c2454; --rainbg:#133850; --tidebg:#471c31;
+  :root{ --bg:#07182b; --panel:#0d2438; --panel2:#123049; --ink:#e8f2f8; --muted:#93b4c6;
+  --line:#1e4258; --accent:#22d3ee; --accent2:#22d3ee; --onaccent:#04202e; --chip:#123049; --shadow:none;
+  --warn:#fbbf24; --bad:#f87171; --good:#34d399;
+  --wave:#38bdf8; --swell:#7dd3fc; --cur:#2dd4bf; --wind:#a78bfa; --gust:#6d28d9; --rain:#60a5fa; --prob:#fbbf24; --tide:#22d3ee;
+  --wavebg:#14334d; --curbg:#0f3833; --windbg:#2c2150; --rainbg:#1a2c55; --tidebg:#0f3a4a;
   --goodbg:#123324; --warnbg:#3d2712; --badbg:#3a1714; --errink:#ffb4ab; --okink:#a5d6b7; }
 }
 *{box-sizing:border-box}
 html{font-size:17px}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:1rem;line-height:1.55}
-main{max-width:960px;margin:0 auto;padding:10px 10px 24px}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:1rem;line-height:1.45}
+main{max-width:960px;margin:0 auto;padding:8px 10px 20px}
 h1{font-size:1.3rem;margin:0;font-weight:800}
 h2{font-size:1.12rem;margin:0 0 8px;font-weight:800;border-bottom:3px solid var(--accent);padding-bottom:5px}
 a{color:var(--accent)}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 14px}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:700}
+button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
 .chip{border-radius:999px;padding:8px 16px;font-size:.95rem;background:var(--chip);border-color:transparent;min-height:2.6rem;font-weight:600}
-.chip.on{background:var(--accent);color:#fff}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;box-shadow:var(--shadow)}
+.chip.on{background:var(--accent);color:var(--onaccent)}
+.chip.chartm{background:var(--panel);border:1px solid var(--line);color:var(--mc,var(--ink));font-weight:700}
+.chip.chartm.on{background:var(--mc,var(--accent));border-color:var(--mc,var(--accent));color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:6px 0;box-shadow:none}
 .card.caution{border-width:2px}
 .card.caution.cg{border-color:var(--good);background:var(--goodbg)}
 .card.caution.cm{border-color:var(--warn);background:var(--warnbg)}
@@ -83,7 +87,7 @@ th:first-child,td:first-child{text-align:left}
 .hlist th:first-child,.hlist td:first-child{position:sticky;left:0;background:var(--panel);z-index:2;font-weight:700;box-shadow:2px 0 0 var(--line)}
 .hlist thead th:first-child{z-index:4;background:var(--panel2)}
 .sev{font-weight:800;padding:5px 16px;border-radius:999px;color:#fff;display:inline-block;font-size:1.08rem;vertical-align:middle}
-.sev.good{background:var(--good)} .sev.mid{background:var(--warn)} .sev.high{background:var(--bad)}
+.sev.good{background:#059669} .sev.mid{background:#d97706} .sev.high{background:#dc2626}
 .srcchip{font-size:.92rem}
 .err{background:var(--badbg);border:1px solid var(--bad);color:var(--errink);border-radius:12px;padding:12px;margin:10px 0}
 .ok{background:var(--goodbg);border:1px solid var(--good);color:var(--okink);border-radius:12px;padding:12px;margin:10px 0}
@@ -95,8 +99,14 @@ th:first-child,td:first-child{text-align:left}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.92rem;margin-top:8px}
 .weekrow{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;width:100%;background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;font:inherit;color:inherit;font-size:1rem}
 .weekrow:hover{background:var(--panel2)}
-svg.chart{width:100%;height:auto;display:block;min-height:230px;touch-action:pan-y}
-.chart-unit{font-size:.95rem;color:var(--muted);margin-top:2px}
+svg.chart{width:100%;height:auto;display:block;touch-action:pan-y}
+.chart-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+.chart-title{font-size:1rem;font-weight:800;margin:0}
+.chart-sub{font-size:.92rem;color:var(--muted);margin:2px 0 0;font-variant-numeric:tabular-nums}
+.lchips{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.88rem;color:var(--muted)}
+.lchip{display:inline-flex;align-items:center;gap:5px}
+.lchip i{display:inline-block;width:16px;height:4px;border-radius:2px}
+.chart-note{font-size:.88rem;color:var(--muted);margin:4px 0 0;line-height:1.5}
 .chart-hint{font-size:.88rem;color:var(--muted)}
 .klabel{font-size:.9rem;color:var(--muted)}
 footer{margin-top:16px}
@@ -519,22 +529,50 @@ function chartSeries(metric,s,e){
 }
 function buildChart(metric,s,e){
  var d=D();if(!d||!d.fc||s<0||e<s)return '<p class="muted">データがありません</p>';
- var W=720,H=430,PL=64,PR=14,PT=34,PB=42;
+ /* 元スペース（Recharts版）の見た目に合わせた描画：線＋半透明の面塗り、横のみ点線グリッド、
+    ピークはサブタイトル文、日の出入りは箱なしラベル、凡例は色線スウォッチ。
+    viewBox幅は実表示幅から決める（固定720だとスマホで約0.49倍に縮み文字が約7pxになる）。
+    例：表示幅350px→W≈354、縮小率≈0.99、font-size 15単位→実寸約14.8px（デスクトップ約900pxでも同様に≈0.98）。 */
+ var W=Math.round(Math.min(920,Math.max(320,(window.innerWidth||390)-36)));
+ var H=Math.round(Math.min(430,Math.max(250,W*0.66)));
+ var PL=56,PR=metric==="rain"?48:14,PT=30,PB=42;
  var pts=chartSeries(metric,s,e);
  var vals=[];pts.forEach(function(p){if(p.v!=null)vals.push(p.v);if(p.v2!=null&&(metric==="wind"||metric==="wave"))vals.push(p.v2)});
  if(!vals.length)return '<p class="muted">この範囲のデータがありません</p>';
- var max=Math.max.apply(null,vals),min=Math.min(0,Math.min.apply(null,vals));
- if(metric==="tide"){min=Math.min.apply(null,vals)}
- if(max<=min)max=min+1; max*=1.08;
+ var max=Math.max.apply(null,vals),min=0;
+ if(metric==="tide"){min=Math.min.apply(null,vals)-15;max=Math.max.apply(null,vals)+15}
+ if(max<=min)max=min+1;
+ // 元のRechartsと同じく、読みやすい刻みの目盛りを作る
+ function niceStep(raw){var mag=Math.pow(10,Math.floor(Math.log10(raw)));var n=raw/mag;return (n<=1?1:(n<=2?2:(n<=2.5?2.5:(n<=5?5:10))))*mag}
+ var step=niceStep((max-min)/4),ticks=[];
+ var t0=Math.ceil(min/step)*step;
+ for(var tv=t0;tv<=max+1e-9;tv+=step)ticks.push(Math.round(tv*100)/100);
+ if(!ticks.length)ticks=[min,max];
+ max=Math.max(max,ticks[ticks.length-1]);
  var n=pts.length;
  function X(i){return PL+(W-PL-PR)*(n<=1?0.5:i/(n-1))}
  function Y(v){return PT+(H-PT-PB)*(1-(v-min)/(max-min))}
  var dec=(metric==="tide"?0:(metric==="current"?2:1));
+ var unit={wave:"m",current:"m/s",wind:"m/s",rain:"mm",tide:"cm"}[metric];
  var tipData=pts.map(function(p){return{t:d.fc.times[p.i].substr(5,11).replace("T"," "),v:p.v}});
- var svg='<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="グラフ" data-pl="'+PL+'" data-pr="'+PR+'" data-pt="'+PT+'" data-pb="'+PB+'" data-w="'+W+'" data-h="'+H+'" data-dec="'+dec+'" data-tip=\''+JSON.stringify(tipData).replace(/'/g,"&#39;")+'\'>';
- // 夜間帯
+ var colors={wave:"var(--wave)",current:"var(--cur)",wind:"var(--wind)",rain:"var(--rain)",tide:"var(--tide)"};
+ var titles={wave:"波の高さ（沖合）",current:"潮流の速さ（沖合海流モデル）",wind:"風速・突風",rain:"雨量・降水確率",tide:"潮位"};
+ var legends={wave:[["var(--wave)","波高 m"],["var(--swell)","うねり m"]],current:[["var(--cur)","流速 m/s"]],wind:[["var(--wind)","風速 m/s"],["var(--gust)","突風 m/s"]],rain:[["var(--rain)","雨量 mm/h"],["var(--prob)","降水確率 %"]],tide:[["var(--tide)","潮位 cm"]]};
+ var notes={wave:"沖合モデルの値です。港内・護岸直前は減衰するのが通常で、反射波・航走波は含まれません。",current:"海流（潮汐・風・波の影響を含む沖合格子点のモデル値）です。港内・護岸際の実際の流れとは別物です。",wind:"突風も同じ情報源の値です。線の下の面が突風、濃い線が風速です。",rain:"棒＝雨量（左軸 mm/h）、線＝降水確率（右軸 %）です。",tide:"推算潮位がある場合はその値、無い場合は海面高度モデルからの目安です。曲線の傾きが急な時間帯ほど、潮位の変化が大きい目安です。"};
+ function dateLbl(ts){var pp=ts.substr(0,10).split("-").map(Number);var wd=["日","月","火","水","木","金","土"][new Date(pp[0],pp[1]-1,pp[2]).getDay()];return pp[1]+"/"+pp[2]+"（"+wd+"）"+ts.substr(11,5)}
+ var pk=null;pts.forEach(function(p,i){if(p.v!=null&&(pk==null||p.v>pk.v))pk={v:p.v,i:i}});
+ var sub="";
+ if(pk&&(metric==="wave"))sub="ピーク "+dateLbl(d.fc.times[pts[pk.i].i])+" に "+fmt(pk.v,1)+"m";
+ if(pk&&metric==="current")sub="最大 "+dateLbl(d.fc.times[pts[pk.i].i])+" に "+fmt(pk.v,2)+"m/s（"+fmt(pk.v*1.944,1)+"kn）";
+ if(pk&&metric==="wind")sub="最大 "+dateLbl(d.fc.times[pts[pk.i].i])+" に "+fmt(pk.v,1)+"m/s";
+ if(metric==="rain"){var tot=0;pts.forEach(function(p){if(p.v!=null)tot+=p.v});sub="期間合計 "+fmt(tot,1)+"mm"}
+ if(metric==="tide"&&d.tide&&d.tide.status==="ok"){var evs=[];var seenD={};pts.forEach(function(p){seenD[d.fc.times[p.i].substr(0,10)]=1});Object.keys(seenD).forEach(function(ds2){var td=d.tide.days[ds2];if(!td)return;td.highs.forEach(function(x){evs.push("満潮 "+ds2.substr(5).replace("-","/")+" "+x.t+" "+x.v+"cm")});td.lows.forEach(function(x){evs.push("干潮 "+ds2.substr(5).replace("-","/")+" "+x.t+" "+x.v+"cm")})});sub=evs.slice(0,4).join("／")}
+ var head='<div class="chart-head"><h3 class="chart-title">'+titles[metric]+'</h3><span class="lchips">'+legends[metric].map(function(l){return '<span class="lchip"><i style="background:'+l[0]+'"></i>'+l[1]+"</span>"}).join("")+"</span></div>"+(sub?'<p class="chart-sub">'+esc(sub)+"</p>":"");
+ var svg='<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="グラフ" data-pl="'+PL+'" data-pr="'+PR+'" data-pt="'+PT+'" data-pb="'+PB+'" data-w="'+W+'" data-h="'+H+'" data-dec="'+dec+'" data-unit="'+unit+'" data-tip=\''+JSON.stringify(tipData).replace(/'/g,"&#39;")+'\'>';
+ // 夜間帯（元：本文色 9%）
  var tzOff=d.fc.utcOff/60;
  var firstDate=d.fc.times[s].substr(0,10);
+ var isDayRange=(e-s)<=25;
  for(var di=-1;di<=Math.ceil((e-s)/24)+1;di++){
    var base=new Date(firstDate+"T00:00:00Z");base.setUTCDate(base.getUTCDate()+di);
    var ds=base.getUTCFullYear()+"-"+pad(base.getUTCMonth()+1)+"-"+pad(base.getUTCDate());
@@ -542,56 +580,58 @@ function buildChart(metric,s,e){
    var dayIdx=dayStartIdx(ds);if(dayIdx<0)continue;
    if(st.sunsetMin!=null&&st.sunriseMin!=null){
      var x1=X(Math.max(0,Math.min(n-1,(dayIdx-s)+(st.sunsetMin/60)))),x2=X(Math.max(0,Math.min(n-1,(dayIdx+24-s)+(st.sunriseMin/60))));
-     if(x2>x1)svg+='<rect x="'+x1+'" y="'+PT+'" width="'+(x2-x1)+'" height="'+(H-PT-PB)+'" fill="rgba(60,80,120,0.13)"/>';
+     if(x2>x1)svg+='<rect x="'+x1+'" y="'+PT+'" width="'+(x2-x1)+'" height="'+(H-PT-PB)+'" style="fill:var(--ink)" opacity="0.09"/>';
      var xs1=X(Math.max(0,Math.min(n-1,(dayIdx-s)+(st.sunriseMin/60)))),xs2=X(Math.max(0,Math.min(n-1,(dayIdx-s)+(st.sunsetMin/60))));
-     if(xs1>PL&&xs1<W-PR)svg+='<line x1="'+xs1+'" y1="'+PT+'" x2="'+xs1+'" y2="'+(H-PB)+'" stroke="#d99a06" stroke-width="1.2" stroke-dasharray="4 4"/><rect x="'+Math.min(W-PR-52,xs1+3)+'" y="'+(PT+2)+'" width="50" height="20" rx="4" style="fill:var(--panel)" opacity="0.92"/><text x="'+(Math.min(W-PR-52,xs1+3)+4)+'" y="'+(PT+17)+'" font-size="14" font-weight="700" fill="#9a6b00">日の出</text>';
-     if(xs2>PL&&xs2<W-PR)svg+='<line x1="'+xs2+'" y1="'+PT+'" x2="'+xs2+'" y2="'+(H-PB)+'" stroke="#b3540a" stroke-width="1.2" stroke-dasharray="4 4"/><rect x="'+Math.min(W-PR-58,xs2+3)+'" y="'+(PT+2)+'" width="56" height="20" rx="4" style="fill:var(--panel)" opacity="0.92"/><text x="'+(Math.min(W-PR-58,xs2+3)+4)+'" y="'+(PT+17)+'" font-size="14" font-weight="700" fill="#b3540a">日の入り</text>';
+     var niEarly=nowIdx(),xnEarly=(niEarly>=s&&niEarly<=e)?X(niEarly-s):-999;
+     var sunLblY1=(Math.abs(xs1-xnEarly)<84)?PT+38:PT+16, sunLblY2=(Math.abs(xs2-xnEarly)<84)?PT+38:PT+16;
+     if(xs1>PL&&xs1<W-PR)svg+='<line x1="'+xs1+'" y1="'+PT+'" x2="'+xs1+'" y2="'+(H-PB)+'" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="2 3"/>'+((e-s)<=49?'<text x="'+(xs1+4)+'" y="'+sunLblY1+'" font-size="15" font-weight="600" fill="#d97706">日の出</text>':"");
+     if(xs2>PL&&xs2<W-PR)svg+='<line x1="'+xs2+'" y1="'+PT+'" x2="'+xs2+'" y2="'+(H-PB)+'" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="2 3"/>'+((e-s)<=49?'<text x="'+(xs2+4)+'" y="'+sunLblY2+'" font-size="15" font-weight="600" fill="#d97706">日の入り</text>':"");
    }
  }
- // 軸
- svg+='<line x1="'+PL+'" y1="'+(H-PB)+'" x2="'+(W-PR)+'" y2="'+(H-PB)+'" style="stroke:var(--line)" stroke-width="1.2"/>';
- [0,0.5,1].forEach(function(f){var v=min+(max-min)*f,y=Y(v);svg+='<line x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'" style="stroke:var(--line)" stroke-width="0.7" opacity="0.55" stroke-dasharray="2 5"/><text x="4" y="'+(y+5)+'" font-size="15" font-weight="600" style="fill:var(--muted)">'+fmt(v,metric==="tide"?0:1)+"</text>"});
- // 現在時刻線
- var ni=nowIdx();if(ni>=s&&ni<=e){var xn=X(ni-s);svg+='<line x1="'+xn+'" y1="'+PT+'" x2="'+xn+'" y2="'+(H-PB)+'" stroke="#b3261e" stroke-width="2"/><text x="'+(xn+3)+'" y="'+(H-PB+22)+'" font-size="14" font-weight="700" fill="#b3261e">いま</text>'}
- // 系列
- function path(key,color,dash){
-   var seg="",started=false;
-   pts.forEach(function(p,i){if(p[key]==null){started=false;return}var cmd=started?"L":"M";seg+=cmd+X(i)+" "+Y(p[key])+" ";started=true});
-   var sw=dash?"3.5":"5";
-   var out=seg?'<path d="'+seg+'" fill="none" style="stroke:'+color+'" stroke-width="'+sw+'" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="7 5"':"")+"/>" : "";
-   if(n<=72){pts.forEach(function(p,i){if(p[key]==null)return;out+='<circle cx="'+X(i)+'" cy="'+Y(p[key])+'" r="'+(dash?2.6:3.4)+'" style="fill:var(--panel);stroke:'+color+'" stroke-width="'+(dash?1.6:2.2)+'"/>'});}
-   return out;
- }
- var colors={wave:"var(--wave)",current:"var(--cur)",wind:"var(--wind)",rain:"var(--rain)",tide:"var(--tide)"};
+ // グリッド（横のみ・元の点線 3 3）とY軸ラベル（単位付き）
+ ticks.forEach(function(v){var y=Y(v);svg+='<line x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="3 3"/><text x="'+(PL-6)+'" y="'+(y+5)+'" font-size="15" font-weight="600" style="fill:var(--muted)" text-anchor="end">'+fmt(v,metric==="tide"?0:(step<1?1:0))+unit+"</text>"});
+ if(metric==="rain"){[0,50,100].forEach(function(v){var y=PT+(H-PT-PB)*(1-v/100);svg+='<text x="'+(W-PR+6)+'" y="'+(y+5)+'" font-size="15" font-weight="600" style="fill:var(--prob)">'+v+"%</text>"})}
+ svg+='<line x1="'+PL+'" y1="'+(H-PB)+'" x2="'+(W-PR)+'" y2="'+(H-PB)+'" style="stroke:var(--line)" stroke-width="1"/>';
+ // 系列（元と同じく面塗り＋線）
+ function linePath(key){var seg="",started=false;pts.forEach(function(p,i){if(p[key]==null){started=false;return}seg+=(started?"L":"M")+X(i).toFixed(1)+" "+Y(p[key]).toFixed(1)+" ";started=true});return seg}
+ function areaPath(key){var seg="",started=false,firstX=null,lastX=null;pts.forEach(function(p,i){if(p[key]==null){started=false;return}if(!started){seg+="M"+X(i).toFixed(1)+" "+(H-PB)+" L"+X(i).toFixed(1)+" "+Y(p[key]).toFixed(1)+" ";firstX=X(i);started=true}else{seg+="L"+X(i).toFixed(1)+" "+Y(p[key]).toFixed(1)+" "}lastX=X(i)});if(!seg)return"";return seg+"L"+lastX.toFixed(1)+" "+(H-PB)+" Z"}
+ function line(key,color,w,dash){var seg=linePath(key);return seg?'<path d="'+seg+'" fill="none" style="stroke:'+color+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':"")+"/>":""}
+ function area(key,color,op,w){var a=areaPath(key);if(!a)return"";return '<path d="'+a+'" style="fill:'+color+'" fill-opacity="'+op+'" stroke="none"/>'+line(key,color,w,"")}
  if(metric==="rain"){
    var bw=Math.max(2,(W-PL-PR)/n*0.6);
-   pts.forEach(function(p,i){if(p.v!=null)svg+='<rect x="'+(X(i)-bw/2)+'" y="'+Y(p.v)+'" width="'+bw+'" height="'+(H-PB-Y(p.v))+'" style="fill:var(--rain)" opacity="0.75"/>'});
-   var seg="",st2=false;pts.forEach(function(p,i){if(p.v2==null){st2=false;return}var cmd=st2?"L":"M";seg+=cmd+X(i)+" "+Y(p.v2/100*max)+" ";st2=true});
-   if(seg)svg+='<path d="'+seg+'" fill="none" stroke="#d99a06" stroke-width="3.5" stroke-dasharray="6 4"/>';
- }else{
-   svg+=path("v",colors[metric],false);
-   if(metric==="wind")svg+=path("v2","var(--muted)",true);
-   if(metric==="wave")svg+=path("v2","#7fb2e8",true);
+   pts.forEach(function(p,i){if(p.v!=null)svg+='<rect x="'+(X(i)-bw/2)+'" y="'+Y(p.v)+'" width="'+bw+'" height="'+(H-PB-Y(p.v))+'" rx="2" style="fill:var(--rain)"/>'});
+   var seg2="",st2=false;pts.forEach(function(p,i){if(p.v2==null){st2=false;return}seg2+=(st2?"L":"M")+X(i).toFixed(1)+" "+Y(p.v2/100*max).toFixed(1)+" ";st2=true});
+   if(seg2)svg+='<path d="'+seg2+'" fill="none" style="stroke:var(--prob)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+ }else if(metric==="wave"){
+   svg+=area("v","var(--wave)",0.25,2.8);
+   svg+=line("v2","var(--swell)",2.2,"5 3");
+ }else if(metric==="current"){
+   svg+=area("v","var(--cur)",0.22,2.8);
+ }else if(metric==="wind"){
+   svg+=area("v2","var(--gust)",0.3,1.8);
+   svg+=line("v","var(--wind)",3,"");
+ }else if(metric==="tide"){
+   svg+=line("v","var(--tide)",3,"");
  }
- // ピーク
- var pk=null;pts.forEach(function(p,i){if(p.v!=null&&(pk==null||p.v>pk.v))pk={v:p.v,i:i}});
- if(pk){var pkTxt="最大 "+fmt(pk.v,metric==="tide"?0:2)+"（"+d.fc.times[pts[pk.i].i].substr(5,11).replace("T"," ")+"）";var pkX=Math.min(W-215,X(pk.i)+8),pkY=Math.max(22,Y(pk.v)-10);svg+='<circle cx="'+X(pk.i)+'" cy="'+Y(pk.v)+'" r="6" style="fill:'+colors[metric]+';stroke:var(--panel)" stroke-width="2"/><rect x="'+pkX+'" y="'+(pkY-17)+'" width="208" height="24" rx="5" style="fill:var(--panel)" opacity="0.94" stroke="var(--line)"/><text x="'+(pkX+7)+'" y="'+(pkY+1)+'" font-size="15" font-weight="800" style="fill:var(--ink)">'+esc(pkTxt)+"</text>";}
- // 満干潮マーク
+ // 満干潮ドット（元：ドット＋「満潮 HH:MM」、7日間ではラベルなし）
  if(metric==="tide"&&d.tide&&d.tide.status==="ok"){
    var seen={};
    pts.forEach(function(p){seen[d.fc.times[p.i].substr(0,10)]=1});
    Object.keys(seen).forEach(function(ds2){var td=d.tide.days[ds2];if(!td)return;var di2=dayStartIdx(ds2);
-     td.highs.forEach(function(x){var ii=di2+Number(x.t.substr(0,2));if(ii>=s&&ii<=e)svg+='<text x="'+X(ii-s)+'" y="'+(Y(x.v)-10)+'" font-size="15" font-weight="700" style="fill:var(--tide)" text-anchor="middle">▲満</text>'});
-     td.lows.forEach(function(x){var ii=di2+Number(x.t.substr(0,2));if(ii>=s&&ii<=e)svg+='<text x="'+X(ii-s)+'" y="'+(Y(x.v)+22)+'" font-size="15" font-weight="700" style="fill:var(--tide)" text-anchor="middle">▼干</text>'});
+     td.highs.forEach(function(x){var ii=di2+Number(x.t.substr(0,2));if(ii>=s&&ii<=e)svg+='<circle cx="'+X(ii-s)+'" cy="'+Y(x.v)+'" r="4.5" style="fill:var(--tide);stroke:var(--panel)" stroke-width="1.5"/>'+((e-s)<=72?'<text x="'+X(ii-s)+'" y="'+(Y(x.v)-10)+'" font-size="15" font-weight="600" style="fill:var(--muted)" text-anchor="middle">満潮 '+x.t+"</text>":"")});
+     td.lows.forEach(function(x){var ii=di2+Number(x.t.substr(0,2));if(ii>=s&&ii<=e)svg+='<circle cx="'+X(ii-s)+'" cy="'+Y(x.v)+'" r="4.5" style="fill:var(--tide);stroke:var(--panel)" stroke-width="1.5"/>'+((e-s)<=72?'<text x="'+X(ii-s)+'" y="'+(Y(x.v)+24)+'" font-size="15" font-weight="600" style="fill:var(--muted)" text-anchor="middle">干潮 '+x.t+"</text>":"")});
    });
  }
- // xラベル
- for(var li=0;li<n;li+=Math.max(1,Math.floor(n/6))){svg+='<text x="'+X(li)+'" y="'+(H-10)+'" font-size="15" font-weight="600" style="fill:var(--muted)" text-anchor="middle">'+esc(d.fc.times[pts[li].i].substr(5,5))+" "+esc(d.fc.times[pts[li].i].substr(11,2))+"時</text>"}
- svg+='<g class="ctip" style="display:none;pointer-events:none"><line class="ctip-line" y1="'+PT+'" y2="'+(H-PB)+'" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="4 3"/><rect class="ctip-bg" height="26" rx="6" style="fill:var(--panel);stroke:var(--line)"/><text class="ctip-txt" font-size="15" font-weight="800" style="fill:var(--ink)"></text><circle class="ctip-dot" r="5.5" style="fill:'+colors[metric]+';stroke:var(--panel)" stroke-width="2"/></g>';
+ // 現在時刻線（元：bad色の破線＋「いま」）
+ var ni=nowIdx();if(ni>=s&&ni<=e){var xn=X(ni-s);svg+='<line x1="'+xn+'" y1="'+PT+'" x2="'+xn+'" y2="'+(H-PB)+'" style="stroke:var(--bad)" stroke-width="1.6" stroke-dasharray="4 3"/><text x="'+Math.min(W-PR-36,xn+5)+'" y="'+(PT+16)+'" font-size="15" font-weight="700" style="fill:var(--bad)">いま</text>'}
+ // xラベル（元：選択日は「H時」、それ以外は「M/D H時」。元のminTickGap相当に、重ならない本数まで間引く）
+ var maxLbl=Math.max(2,Math.floor((W-PL-PR)/(isDayRange?56:96)));
+ var lblStep=Math.max(1,Math.ceil(n/maxLbl));
+ for(var li=0;li<n;li+=lblStep){var lx=Math.max(PL+24,Math.min(W-PR-24,X(li)));var lbl=isDayRange?(Number(d.fc.times[pts[li].i].substr(11,2))+"時"):(d.fc.times[pts[li].i].substr(5,5).replace("-","/")+" "+Number(d.fc.times[pts[li].i].substr(11,2))+"時");svg+='<text x="'+lx+'" y="'+(H-12)+'" font-size="15" font-weight="600" style="fill:var(--muted)" text-anchor="middle">'+lbl+"</text>"}
+ svg+='<g class="ctip" style="display:none;pointer-events:none"><line class="ctip-line" y1="'+PT+'" y2="'+(H-PB)+'" style="stroke:var(--bad)" stroke-width="1.6" stroke-dasharray="4 3"/><rect class="ctip-bg" height="32" rx="10" style="fill:var(--panel);stroke:var(--line)"/><text class="ctip-txt" font-size="15" font-weight="700" style="fill:var(--ink)"></text><circle class="ctip-dot" r="5" style="fill:'+colors[metric]+';stroke:var(--panel)" stroke-width="1.5"/></g>';
  svg+='<rect class="coverlay" x="'+PL+'" y="'+PT+'" width="'+(W-PL-PR)+'" height="'+(H-PT-PB)+'" fill="transparent"/>';
  svg+="</svg>";
- var unit={wave:"m（実線=波高／破線=うねり）",current:"m/s",wind:"m/s（実線=風速／破線=突風）",rain:"mm（棒）＋降水確率%（破線・右換算）",tide:"cm"}[metric];
- return svg+'<div class="chart-unit">単位：'+unit+'</div><div class="chart-hint">グラフをタップ／ドラッグすると、その時刻の値が表示されます</div>';
+ return head+svg+'<p class="chart-note">'+notes[metric]+'</p><div class="chart-hint">グラフをタップ／ドラッグすると、その時刻の値が表示されます</div>';
 }
 function enhanceCharts(root){
  var svgs=(root?root.querySelectorAll("svg.chart"):document.querySelectorAll("svg.chart"));
@@ -610,13 +650,13 @@ function enhanceCharts(root){
      var idx=Math.round((x-PL)/(W-PL-PR)*(n-1));idx=Math.max(0,Math.min(n-1,idx));
      var px=PL+(W-PL-PR)*(n<=1?0.5:idx/(n-1));
      var item=data[idx];if(item.v==null){g.style.display="none";return}
-     var label=item.t+"  "+Number(item.v).toFixed(dec);
+     var label=item.t+"  "+Number(item.v).toFixed(dec)+(svg.getAttribute("data-unit")||"");
      g.style.display="";line.setAttribute("x1",px);line.setAttribute("x2",px);
      // find nearest path marker Y via circles: use overlay sibling circles order is unreliable, so place dot on line top area using label only; hide dot if no marker match
      dot.style.display="none";
-     var tw=label.length*9.2+16,bx=Math.max(PL,Math.min(W-8-tw,px-tw/2)),by=Number(svg.getAttribute("data-pt"))+26;
+     var tw=label.length*9.5+20,bx=Math.max(PL,Math.min(W-8-tw,px-tw/2)),by=Number(svg.getAttribute("data-pt"))+34;
      bg.setAttribute("x",bx);bg.setAttribute("y",by);bg.setAttribute("width",tw);
-     txt.setAttribute("x",bx+8);txt.setAttribute("y",by+19);txt.textContent=label;
+     txt.setAttribute("x",bx+10);txt.setAttribute("y",by+22);txt.textContent=label;
    }
    ov.addEventListener("pointermove",function(e){show(e.clientX)});
    ov.addEventListener("pointerdown",function(e){show(e.clientX)});
@@ -624,11 +664,12 @@ function enhanceCharts(root){
  });
 }
 function chartControlsHTML(scope){
- var mets=[["wave","波"],["current","潮流"],["wind","風"],["rain","雨"],["tide","潮位"]];
- var h='<div class="row" style="margin-bottom:4px"><span class="klabel">グラフ</span>';
- mets.forEach(function(m){h+='<button type="button" class="chip chartm'+(state.chartMetric===m[0]?" on":"")+'" data-metric="'+m[0]+'">'+m[1]+"</button>"});
- h+='<span style="flex:1"></span>';
+ var mets=[["wave","波","var(--wave)"],["current","潮流","var(--cur)"],["wind","風","var(--wind)"],["rain","雨","var(--rain)"],["tide","潮位","var(--tide)"]];
+ var h='<div class="row" style="margin-bottom:6px">';
  [["48h","これから48時間"],["7d","7日間"],["day","選択日"]].forEach(function(r){h+='<button type="button" class="chip chartr'+(state.chartRange===r[0]?" on":"")+'" data-range="'+r[0]+'">'+r[1]+"</button>"});
+ h+='</div><div class="row" style="margin-bottom:6px">';
+ mets.forEach(function(m){h+='<button type="button" class="chip chartm'+(state.chartMetric===m[0]?" on":"")+'" style="--mc:'+m[2]+'" data-metric="'+m[0]+'">'+m[1]+"</button>"});
+ h+='<span class="lchip" style="font-size:.88rem;color:var(--muted)"><i style="background:var(--ink);opacity:.18;width:14px;height:10px;border-radius:2px"></i>夜間</span>';
  return h+"</div>";
 }
 function chartRangeIdx(){
@@ -655,7 +696,7 @@ function renderDay(elId,dateStr,isToday){
  if(isToday){var ni=nowIdx();html+=quickGrid([ni,Math.min(ni+1,d.fc.times.length-1),Math.min(ni+3,d.fc.times.length-1)],["いま","+1時間","+3時間"])}
  else{html+=quickGrid([s+9,s+12,s+15].map(function(x){return Math.min(x,d.fc.times.length-1)}),["9時","12時","15時"])}
  html+=cautionHTML(dateStr);
- html+='<div class="card"><h2>グラフ</h2>'+chartControlsHTML()+'<div class="chartBox">'+buildChart(state.chartMetric,chartRangeIdx()[0],chartRangeIdx()[1])+"</div></div>";
+ html+='<div class="card"><h2>推移グラフ</h2>'+chartControlsHTML()+'<div class="chartBox">'+buildChart(state.chartMetric,chartRangeIdx()[0],chartRangeIdx()[1])+"</div></div>";
  html+='<div class="card"><h2>時間毎（'+esc(dateStr)+'）</h2>'+hourlyHTML(dateStr)+"</div>";
  $(elId).innerHTML=html;
  bindChartControls(elId);
@@ -681,7 +722,7 @@ function renderWeek(){
    var td=d.tide&&d.tide.status==="ok"?d.tide.days[ds]:null;
    h+='<button type="button" class="weekrow" data-date="'+ds+'"><span><strong>'+ds.substr(5).replace("-","/")+"</strong> "+esc(wmo(codeNoon)[1])+" "+esc(wmo(codeNoon)[0])+'<br><span class="muted">出 '+(st.sunrise||"—")+"・入 "+(st.sunset||"—")+'</span></span><span class="small">波 '+fmt(waveMax,1)+'m／風 '+fmt(windMax,1)+'m/s／雨 '+fmt(rainTot,1)+'mm／気温 '+fmt(tMin,0)+"〜"+fmt(tMax,0)+"℃"+(td?"<br>満 "+td.highs.map(function(x){return x.t}).join("・")+"／干 "+td.lows.map(function(x){return x.t}).join("・"):"")+"</span></button>";
  }
- h+='<div class="card"><h2>グラフ（7日間）</h2>'+chartControlsHTML()+'<div class="chartBox">'+buildChart(state.chartMetric,ni,Math.min(d.fc.times.length-1,ni+24*7))+"</div></div>";
+ h+='<div class="card"><h2>推移グラフ（7日間）</h2>'+chartControlsHTML()+'<div class="chartBox">'+buildChart(state.chartMetric,ni,Math.min(d.fc.times.length-1,ni+24*7))+"</div></div>";
  el.innerHTML=h;
  Array.prototype.forEach.call(el.querySelectorAll(".weekrow"),function(b){b.addEventListener("click",function(){state.selDate=b.getAttribute("data-date");state.chartRange="day";switchTab("day0");renderAll()})});
  bindChartControls("tab-week");
@@ -721,6 +762,9 @@ function renderAll(){
  if(state.selDate!==today){}
 }
 setInterval(updateSunRemain,60000);
+/* 画面幅が大きく変わったら（回転・リサイズ）グラフのviewBox幅を実表示幅に合わせ直す */
+var lastWinW=window.innerWidth||0,resizeTimer=null;
+window.addEventListener("resize",function(){var w=window.innerWidth||0;if(Math.abs(w-lastWinW)<50)return;lastWinW=w;clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){if(state.data&&state.data.fc)renderAll()},250)});
 /* ===== 地図 ===== */
 var mapObj=null,arrowLayers={},radarLayer=null,locMarker=null;
 function initMap(){
@@ -733,7 +777,7 @@ function initMap(){
  mapObj=L.map("map").setView([state.lat,state.lon],12);
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(mapObj);
  locMarker=L.marker([state.lat,state.lon]).addTo(mapObj).bindPopup(esc(state.name));
- [["富士見埠頭",35.0097,138.4894],["折戸護岸",34.9995,138.5080],["清水港",35.0150,138.4950]].forEach(function(p){L.circleMarker([p[1],p[2]],{radius:5,color:"#0b6e8c"}).addTo(mapObj).bindPopup(p[0])});
+ [["富士見埠頭",35.0097,138.4894],["折戸護岸",34.9995,138.5080],["清水港",35.0150,138.4950]].forEach(function(p){L.circleMarker([p[1],p[2]],{radius:5,color:"#0369a1"}).addTo(mapObj).bindPopup(p[0])});
  arrowLayers={cur:L.layerGroup().addTo(mapObj),wind:L.layerGroup().addTo(mapObj),wave:L.layerGroup().addTo(mapObj)};
  updateMapArrows();
 }
