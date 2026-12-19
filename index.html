@@ -60,13 +60,14 @@ summary{cursor:pointer;padding:8px 0;font-weight:700}
 .tabs button.on{background:var(--panel);color:var(--accent2);box-shadow:inset 0 4px 0 var(--accent)}
 .tabbody{background:var(--panel);border:1px solid var(--line);border-radius:0 0 10px 10px;padding:10px 8px;box-shadow:none}
 #sunStrip{font-size:1.02rem;font-weight:600}
-.qgrid{display:grid;grid-template-columns:84px repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.qgrid>div{background:var(--panel);padding:7px 7px;min-width:0}
+.qgrid{display:grid;grid-template-columns:48px repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qgrid>div{background:var(--panel);padding:7px 6px;min-width:0}
 .qgrid .hd{background:var(--panel2);font-weight:800;text-align:center;font-size:1rem;line-height:1.35}
 .qgrid .hd .wxicon{display:block;font-size:1.9rem;line-height:1.2}
 .qgrid .hd .hdsub{display:block;font-size:.86rem;color:var(--muted);font-weight:600;line-height:1.4}
 .qgrid .hd .hdtemp{display:block;font-size:1.18rem;font-weight:800}
-.qgrid .lb{font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:6px}
+.qgrid .lb{font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.14em;padding:10px 0;text-align:center}
+.qgrid .lb .dot{display:none}
 .qgrid .lb-wave{background:var(--wavebg)} .qgrid .lb-cur{background:var(--curbg)} .qgrid .lb-wind{background:var(--windbg)} .qgrid .lb-rain{background:var(--rainbg)} .qgrid .lb-tide{background:var(--tidebg)}
 .qgrid .val{font-weight:800;font-size:1.32rem;white-space:nowrap;line-height:1.25}
 .qgrid .val small{font-size:.66em;font-weight:700}
@@ -233,7 +234,7 @@ var WAVEMODELS=[
 ];
 var STATIONS=[["WN","稚内",45.4,141.6833],["KE","枝幸",44.9333,142.5833],["AS","網走",44.0167,144.2833],["NM","根室",43.35,145.5833],["HN","花咲",43.2833,145.5667],["KP","霧多布",43.0833,145.1167],["KR","釧路",42.9833,144.3667],["TM","苫小牧西",42.6333,141.6167],["SO","白老",42.5167,141.3167],["HK","函館",41.7833,140.7167],["ES","江差",41.8667,140.1333],["ZP","奥尻",42.0833,139.4833],["OR","奥尻港",42.1667,139.5167],["SE","瀬棚",42.45,139.85],["IK","石狩新港",43.2167,141.3],["AO","青森",40.8333,140.7667],["ZA","浅虫",40.9,140.8667],["SH","下北",41.3667,141.2333],["XS","むつ小川原",40.9333,141.3833],["HG","八戸港",40.5333,141.55],["XT","久慈",40.2,141.8],["MY","宮古",39.65,141.9833],["OF","大船渡",39.0167,141.75],["AY","鮎川",38.3,141.5],["SG","塩釜",38.3167,141.0333],["SD","仙台新港",38.2667,141.0],["ZM","相馬",37.8333,140.9667],["ON","小名浜",36.9333,140.9],["CS","銚子漁港",35.75,140.8667],["ZF","勝浦",35.1333,140.25],["MR","布良",34.9167,139.8333],["TT","館山",34.9833,139.85],["KZ","木更津",35.3667,139.9167],["QL","千葉",35.5667,140.05],["CB","千葉港",35.6,140.1],["TK","東京",35.65,139.7667],["KW","川崎",35.5167,139.75],["YK","京浜港",35.4667,139.6333],["QS","横浜",35.45,139.65],["HM","本牧",35.4333,139.6667],["QN","横須賀",35.2833,139.65],["OK","岡田",34.7833,139.3833],["QO","神津島",34.2167,139.1333],["MJ","三宅島（坪田）",34.05,139.55],["QP","三宅島（阿古）",34.0667,139.4833],["QQ","八丈島（神湊）",33.1333,139.8],["CC","父島",27.1,142.2],["MC","南鳥島",24.2833,153.9833],["OD","小田原",35.2333,139.15],["QK","南伊豆",34.6333,138.8833],["UC","内浦",35.0167,138.8833],["SM","清水港",35.0167,138.5167],["OM","御前崎",34.6167,138.2167],["MI","舞阪",34.6833,137.6167],["ZD","鬼崎",34.9,136.8167],["NG","名古屋",35.0833,136.8833],["TB","鳥羽",34.4833,136.8167],["OW","尾鷲",34.0833,136.2],["KN","熊野",33.9333,136.1667],["UR","浦神",33.5667,135.9],["KS","串本",33.4833,135.7667],["SR","白浜",33.6833,135.3833],["GB","御坊",33.85,135.1667],["WY","和歌山",34.2167,135.15],["TN","淡輪",34.3333,135.1833],["KK","関空島",34.4333,135.2],["IO","泉大津",34.5167,135.4],["SI","堺",34.6,135.4667],["OS","大阪",34.65,135.4333],["AM","尼崎",34.7,135.4],["KB","神戸",34.6833,135.1833],["AK","明石",34.65,134.9833],["ST","洲本",34.35,134.9],["EI","江井",34.4667,134.8333],["SB","三蟠",34.6,133.9833],["UN","宇野",34.4833,133.95],["MM","水島",34.5333,133.7333],["LG","乙島",34.5,133.6833],["IZ","糸崎",34.4,133.0833],["TH","竹原",34.3333,132.9167],["QA","徳山",34.0333,131.8],["WH","宇部",33.9333,131.25],["CF","長府",34.0167,131.0],["TI","田ノ首",33.9167,130.9167],["OH","大山の鼻",33.9167,130.9],["HR","南風泊",33.95,130.8833],["MT","松山",33.8667,132.7167],["NI","新居浜",33.9667,133.2667],["TX","多度津",34.2833,133.75],["AX","青木",34.3667,133.6833],["TA","高松",34.35,134.05],["KM","小松島",34.0167,134.5833],["AW","阿波由岐",33.7667,134.6],["HW","日和佐",33.7167,134.55],["MU","室戸岬",33.2667,134.1667],["KC","高知",33.5,133.5667],["ZH","久礼",33.3333,133.25],["TS","土佐清水",32.7833,132.9667],["SU","片島",32.9167,132.7],["UW","宇和島",33.2333,132.55],["MO","門司",33.95,130.95],["AH","青浜",33.95,131.0167],["BP","別府",33.3,131.5],["QC","大分",33.2667,131.6833],["MG","宮崎",31.9,131.45],["AB","油津",31.5833,131.4167],["QG","大泊",31.0167,130.6833],["KG","鹿児島",31.6,130.5667],["MK","枕崎",31.2667,130.3],["ZJ","阿久根",32.0167,130.1833],["QH","西之表",30.7333,131.0],["TJ","種子島",30.4667,130.9667],["QI","中之島",29.85,129.85],["QJ","名瀬",28.4,129.5],["NK","中城湾港",26.3333,127.8333],["ZO","沖縄",26.1833,127.8167],["NH","那覇",26.2167,127.6667],["DJ","南大東",25.8667,131.2333],["IS","石垣",24.3333,124.1667],["IJ","西表",24.35,123.75],["YJ","与那国",24.45,122.95],["HS","本渡瀬戸",32.4333,130.2167],["RH","苓北",32.4667,130.0333],["MS","三角",32.6167,130.45],["KU","熊本",32.75,130.5667],["OU","大浦",32.9833,130.2167],["KT","口之津",32.6,130.2],["NS","長崎",32.7333,129.8667],["KO","皇后",32.7167,129.8333],["FE","福江",32.7,128.85],["QD","佐世保",33.15,129.7167],["ZL","仮屋",33.4667,129.85],["KA","唐津",33.4667,129.9667],["QF","博多",33.6167,130.4],["QE","厳原",34.2,129.3],["ZK","須佐",34.6333,131.6],["HA","浜田",34.9,132.0667],["SK","境",35.55,133.25],["SA","西郷",36.2,133.3333],["ZE","田後",35.6,134.3167],["MZ","舞鶴",35.4833,135.3833],["XM","敦賀",35.6667,136.0667],["ZG","三国",36.25,136.15],["SZ","能登",37.5,137.15],["XO","七尾",37.05,136.9667],["XQ","伏木富山",36.8,137.0667],["SN","新湊",36.7833,137.1167],["TY","富山",36.7667,137.2167],["ZC","柏崎",37.35,138.5167],["ZN","小木",37.8167,138.2833],["RZ","両津",38.0833,138.4333],["QR","粟島",38.4667,139.25],["ZB","鼠ヶ関",38.5667,139.55],["ZQ","飛島",39.1833,139.55],["ZI","男鹿",39.95,139.7],["FK","深浦",40.65,139.9333]];
 var OFFICES=[["010000","北海道（道央）",43.06,141.35],["020000","青森",40.82,140.74],["030000","岩手",39.7,141.15],["040000","宮城",38.27,140.87],["050000","秋田",39.72,140.1],["060000","山形",38.25,140.35],["070000","福島",37.75,140.47],["080000","茨城",36.36,140.45],["090000","栃木",36.55,139.87],["100000","群馬",36.39,139.06],["110000","埼玉",35.86,139.65],["120000","千葉",35.6,140.12],["130000","東京",35.69,139.69],["140000","神奈川",35.44,139.64],["150000","新潟",37.92,139.05],["160000","富山",36.71,137.21],["170000","石川",36.59,136.63],["180000","福井",36.07,136.22],["190000","山梨",35.66,138.55],["200000","長野",36.65,138.18],["210000","岐阜",35.39,136.72],["220000","静岡",34.98,138.4],["230000","愛知",35.18,136.91],["240000","三重",34.73,136.51],["250000","滋賀",35.0,135.87],["260000","京都",35.01,135.76],["270000","大阪",34.69,135.52],["280000","兵庫",34.69,135.18],["290000","奈良",34.69,135.83],["300000","和歌山",34.23,135.17],["310000","鳥取",35.5,134.24],["320000","島根",35.46,133.06],["330000","岡山",34.66,133.92],["340000","広島",34.4,132.46],["350000","山口",34.19,131.47],["360000","徳島",34.07,134.56],["370000","香川",34.34,134.04],["380000","愛媛",33.84,132.77],["390000","高知",33.55,133.53],["400000","福岡",33.6,130.42],["410000","佐賀",33.25,130.3],["420000","長崎",32.74,129.87],["430000","熊本",32.81,130.71],["440000","大分",33.24,131.67],["450000","宮崎",31.91,131.42],["460100","鹿児島",31.59,130.55],["471000","沖縄本島",26.21,127.68]];
-var state={lat:35.0097,lon:138.4894,name:"清水・富士見埠頭",source:"consensus",data:null,selDate:null,chartMetric:"wave",chartRange:"48h",mapOff:0,radar:[],radarIdx:0,radarTimer:null,fromGPS:false};
+var state={lat:35.0097,lon:138.4894,name:"清水・富士見埠頭",source:"consensus",data:null,selDate:null,chartMetric:"wave",chartRange:"day",mapOff:0,radar:[],radarIdx:0,radarTimer:null,fromGPS:false};
 try{var saved=JSON.parse(localStorage.getItem("wxshare-settings")||"null");if(saved&&saved.lat){state.lat=saved.lat;state.lon=saved.lon;state.name=saved.name||"地点";state.source=saved.source||"consensus";state.fromGPS=!!saved.fromGPS;}}catch(e){}
 function saveSettings(){try{localStorage.setItem("wxshare-settings",JSON.stringify({lat:state.lat,lon:state.lon,name:state.name,source:state.source,fromGPS:state.fromGPS}));}catch(e){}}
 function $(id){return document.getElementById(id)}
@@ -666,17 +667,18 @@ function enhanceCharts(root){
 function chartControlsHTML(scope){
  var mets=[["wave","波","var(--wave)"],["current","潮流","var(--cur)"],["wind","風","var(--wind)"],["rain","雨","var(--rain)"],["tide","潮位","var(--tide)"]];
  var h='<div class="row" style="margin-bottom:6px">';
- [["48h","これから48時間"],["7d","7日間"],["day","選択日"]].forEach(function(r){h+='<button type="button" class="chip chartr'+(state.chartRange===r[0]?" on":"")+'" data-range="'+r[0]+'">'+r[1]+"</button>"});
+ [["day","その日（1日）"],["48h","これから48時間"],["7d","7日間"]].forEach(function(r){h+='<button type="button" class="chip chartr'+(state.chartRange===r[0]?" on":"")+'" data-range="'+r[0]+'">'+r[1]+"</button>"});
  h+='</div><div class="row" style="margin-bottom:6px">';
  mets.forEach(function(m){h+='<button type="button" class="chip chartm'+(state.chartMetric===m[0]?" on":"")+'" style="--mc:'+m[2]+'" data-metric="'+m[0]+'">'+m[1]+"</button>"});
  h+='<span class="lchip" style="font-size:.88rem;color:var(--muted)"><i style="background:var(--ink);opacity:.18;width:14px;height:10px;border-radius:2px"></i>夜間</span>';
  return h+"</div>";
 }
-function chartRangeIdx(){
+function chartRangeIdx(forDate){
  var d=D(),ni=nowIdx();
  if(state.chartRange==="48h")return[ni,Math.min(d.fc.times.length-1,ni+48)];
  if(state.chartRange==="7d")return[ni,Math.min(d.fc.times.length-1,ni+24*7)];
- var s=dayStartIdx(state.selDate||dateOfIdx(ni));if(s<0)s=ni;return[s,Math.min(d.fc.times.length-1,s+23)];
+ var target=forDate||state.selDate||dateOfIdx(ni);
+ var s=dayStartIdx(target);if(s<0)s=dayStartIdx(state.selDate||dateOfIdx(ni));if(s<0)s=ni;return[s,Math.min(d.fc.times.length-1,s+23)];
 }
 function hourlyHTML(dateStr){
  var d=D();var s=dayStartIdx(dateStr);if(s<0)return '<p class="muted">データがありません</p>';
@@ -696,7 +698,8 @@ function renderDay(elId,dateStr,isToday){
  if(isToday){var ni=nowIdx();html+=quickGrid([ni,Math.min(ni+1,d.fc.times.length-1),Math.min(ni+3,d.fc.times.length-1)],["いま","+1時間","+3時間"])}
  else{html+=quickGrid([s+9,s+12,s+15].map(function(x){return Math.min(x,d.fc.times.length-1)}),["9時","12時","15時"])}
  html+=cautionHTML(dateStr);
- html+='<div class="card"><h2>推移グラフ</h2>'+chartControlsHTML()+'<div class="chartBox">'+buildChart(state.chartMetric,chartRangeIdx()[0],chartRangeIdx()[1])+"</div></div>";
+ var rng=chartRangeIdx(dateStr);
+ html+='<div class="card"><h2>推移グラフ</h2>'+chartControlsHTML()+'<div class="chartBox">'+buildChart(state.chartMetric,rng[0],rng[1])+"</div></div>";
  html+='<div class="card"><h2>時間毎（'+esc(dateStr)+'）</h2>'+hourlyHTML(dateStr)+"</div>";
  $(elId).innerHTML=html;
  bindChartControls(elId);
