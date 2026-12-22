@@ -96,6 +96,10 @@ footer{margin-top:16px}
 </head>
 <body>
 <main>
+  <div class="err" id="envBanner" hidden style="margin:0 0 10px">
+    <strong>この表示環境（Muse共有ページ）では予報の取得やGPS現在地が動作しない場合があります。GitHub Pages版で開いてください。</strong><br />
+    <a href="https://yu-maeda-fulldepth.github.io/weather-sea-forecast/" target="_blank" rel="noopener">GitHub Pages版を開く（https://yu-maeda-fulldepth.github.io/weather-sea-forecast/）</a>
+  </div>
   <div class="row" style="justify-content:space-between">
     <h1>天気・海象予報（共有版）</h1>
     <span class="muted" id="fetchedAt">未取得</span>
@@ -252,8 +256,13 @@ function sunTimes(lat,lon,dateStr,tzOffMin){
  return{sunrise:f(sr),sunset:f(ss),civilStart:f(ct1),civilEnd:f(ct2),sunriseMin:mins(sr),sunsetMin:mins(ss),civilEndMin:mins(ct2)};
 }
 /* ===== データ取得 ===== */
-function fetchJSON(url){return fetch(url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
-function fetchText(url){return fetch(url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()})}
+var GH_URL="https://yu-maeda-fulldepth.github.io/weather-sea-forecast/";
+var ON_MUSE=(function(){try{var h=(location.hostname||"").toLowerCase();return h==="muse.ai"||h.slice(-9)===".muse.ai"}catch(e){return false}})();
+var netStats={total:0,netFail:0};
+function isNetFail(e){return !!e&&(e.name==="TypeError"||/failed to fetch|load failed|network/i.test(e.message||""))}
+function envFailHTML(what){return what+'この表示環境からは外部の予報サーバーへ接続できない可能性があります。<a href="'+GH_URL+'" target="_blank" rel="noopener"><strong>GitHub Pages版</strong></a>で開いてください。'}
+function fetchJSON(url){netStats.total++;return fetch(url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).catch(function(e){if(isNetFail(e))netStats.netFail++;throw e})}
+function fetchText(url){netStats.total++;return fetch(url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).catch(function(e){if(isNetFail(e))netStats.netFail++;throw e})}
 function locNowStr(utcOffSec){var d=new Date(Date.now()+utcOffSec*1000);return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+":00"}
 function nearestStation(lat,lon){var best=null;STATIONS.forEach(function(s){var d=hav(lat,lon,s[2],s[3]);if(!best||d<best.d)best={code:s[0],name:s[1],lat:s[2],lon:s[3],d:d}});return best}
 function nearestOffice(lat,lon){var best=null;OFFICES.forEach(function(o){var d=hav(lat,lon,o[2],o[3]);if(!best||d<best.d)best={code:o[0],name:o[1],d:d}});return best}
@@ -270,6 +279,7 @@ function parseTide(text){
  return days;
 }
 function loadAll(){
+ netStats.total=0;netStats.netFail=0;
  $("loadMsg").textContent="予報を取得中…（複数ソース）";
  $("fetchedAt").textContent="取得中…";
  var lat=state.lat,lon=state.lon;
@@ -331,7 +341,9 @@ function loadAll(){
  });
  Promise.all([p1,p2,pWave,p3,tideP,pRadar]).then(function(rs){
    state.data={fc:rs[0],marine:rs[1],waveModels:rs[2].filter(Boolean),jma:rs[3],tide:rs[4],status:status,fetchedAt:new Date()};
-   $("loadMsg").textContent=rs[0]?"":"天気モデルの取得に失敗しました。通信環境を確認して「更新」を押してください。";
+   if(rs[0]){$("loadMsg").textContent=""}
+   else if(netStats.total>0&&netStats.netFail>=netStats.total){$("loadMsg").innerHTML='<div class="err">'+envFailHTML("予報を取得できませんでした（全ての外部取得が通信エラーで失敗しました）。")+"</div>"}
+   else{$("loadMsg").textContent="天気モデルの取得に失敗しました。通信環境を確認して「更新」を押してください。"}
    renderAll();
  }).catch(function(e){$("loadMsg").textContent="取得に失敗しました: "+e.message});
 }
@@ -791,7 +803,7 @@ $("searchBtn").addEventListener("click",function(){
    if(!rs.length){box.textContent="見つかりませんでした。別の表記で試すか、緯度経度を入力してください。";return}
    box.innerHTML=rs.map(function(r,i){return '<button type="button" class="chip" data-i="'+i+'">'+esc(r.name)+"（"+esc(r.admin1||"")+" "+esc(r.country||"")+"）</button>"}).join(" ");
    Array.prototype.forEach.call(box.querySelectorAll("[data-i]"),function(b){b.addEventListener("click",function(){var r=rs[Number(b.getAttribute("data-i"))];setPlace(Math.round(r.latitude*10000)/10000,Math.round(r.longitude*10000)/10000,r.name+"（"+(r.admin1||"")+"）",false)})});
- }).catch(function(e){box.textContent="検索に失敗しました（"+e.message+"）。緯度経度入力も使えます。"});
+ }).catch(function(e){if(isNetFail(e)){box.innerHTML=envFailHTML("検索に失敗しました。")+"緯度経度入力も使えます。"}else{box.textContent="検索に失敗しました（"+e.message+"）。緯度経度入力も使えます。"}});
 });
 $("gpsBtn").addEventListener("click",requestGPS);
 $("refreshBtn").addEventListener("click",loadAll);
@@ -822,6 +834,7 @@ $("radarPlay").addEventListener("click",function(){
 });
 $("recenterBtn").addEventListener("click",function(){if(mapObj)mapObj.setView([state.lat,state.lon],12)});
 /* ===== 初期化 ===== */
+if(ON_MUSE){var eb=$("envBanner");if(eb)eb.hidden=false}
 $("latInput").value=state.lat;$("lonInput").value=state.lon;
 renderSun();
 if(state.fromGPS){$("geoMsg").innerHTML='<div class="ok">保存された現在地（座標）を使っています。古い可能性があるので、必要なら「現在地にする（GPS）」で更新してください。</div>'}
